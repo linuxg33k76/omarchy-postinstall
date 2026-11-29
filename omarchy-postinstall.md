@@ -154,6 +154,7 @@ omarchy plugin add https://github.com/linuxg33k76/hey-im-gaming-here.git --enabl
 omarchy plugin add https://github.com/fross100/omaplug.git --enable --yes
 omarchy plugin add https://github.com/gotar/omarchy-themes.git --enable
 ```
+omarchy plugin add https://github.com/LioHeimberg/omarchy-stardate-plugin.git --enable
 
 Then check that they are present and enabled:
 
