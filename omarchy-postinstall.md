@@ -241,21 +241,17 @@ pacman -Qe > "${BACKUP}/Installed_Arch_Packages_$(date +%m_%d_%Y).log"
 
 Do not dump dconf or other desktop settings. Omarchy runs Hyprland.
 
-## Phase 9 — Theme
+## Phase 9 — Key Bindings
 
-Apply the built-in Osaka Jade theme. Do not install a theme from git, do not copy backgrounds into `~/.config/omarchy/backgrounds/`, and do not edit `/usr/share/omarchy/themes/osaka-jade`.
+Switch the default Power Panel keybinding to SUPER + P and set the screenshot keybinding to SUPER + CTRL + P
 
-Confirm the theme is installed, apply it, and check the result:
+Backup .config/hypr/bindings.lau to bindings.lua.bak and make the follow edits below to the bindings.lau file:
 
-```bash
-omarchy theme list
-omarchy theme set osaka-jade
-omarchy theme current
 ```
-
-`omarchy theme list` must include `Osaka Jade` before you run `omarchy theme set`. `omarchy theme current` must print `Osaka Jade` afterward. If the name is missing from the list, stop this phase and report that. Do not pick a different theme.
-
-`osaka-jade` and `Osaka Jade` are the same theme. Use `osaka-jade`.
+    -- Move Power panel to SUPER + P and bind Screenshot to SUPER + CTRL + P.
+    o.bind("SUPER + P", "Power", { panel = "omarchy.power" })
+    o.rebind("SUPER + CTRL + P", "Screenshot", "omarchy-capture-screenshot")
+```
 
 ## Phase 10 — Git identity
 
